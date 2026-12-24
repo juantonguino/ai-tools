@@ -8,7 +8,7 @@ Contexto para agentes de IA (Claude Code, GitHub Copilot, OpenCode, Kiro, etc.) 
 (agentes, instrucciones, prompts, skills y hooks) para distribuirlas a varias herramientas.
 No contiene código de aplicación: el "código" son archivos Markdown con frontmatter YAML.
 
-- Manifiesto: `apm.yml` (nombre `ai-tools`, v0.1.0, licencia MIT, autor `juantonguino`).
+- Manifiesto: `apm.yml` (nombre `ai-tools`, v0.2.0, licencia MIT, autor `juantonguino`).
 - Targets configurados: `copilot`, `claude`, `opencode` y `kiro` (`apm install` despliega en `.github/agents/`,
   `.claude/agents/`, `.opencode/agents/` y `.kiro/agents/`).
 - Sin dependencias (`dependencies.apm` y `dependencies.mcp` vacíos), `includes: auto`, sin `scripts`.
@@ -16,14 +16,18 @@ No contiene código de aplicación: el "código" son archivos Markdown con front
 ## Estructura
 
 ```
-apm.yml                 Manifiesto del paquete APM
-scripts/check-agents.py Comprueba las convenciones de los agentes
+apm.yml                     Manifiesto del paquete APM
+scripts/check-agents.py     Comprueba las convenciones de los agentes
+scripts/render-diagrams.sh  Envoltorio del script de la skill architecture-documentation
+tests/test_skills.py        Pruebas de skills, diagramas y script (unittest, sin dependencias)
+docs/architecture/          Arquitectura de este paquete (hecha con las skills de arquitectura)
 .apm/
-  agents/               Definiciones de agentes (*.agent.md)
-  instructions/         Instrucciones (speckit-flujo.instructions.md)
-  prompts/              Prompts reutilizables (vacío, con .gitkeep)
-  skills/git-speckit/   Skill de git (SKILL.md, references/, assets/)
-  hooks/                Hooks (vacío, con .gitkeep)
+  agents/                   Definiciones de agentes (*.agent.md)
+  instructions/             Instrucciones (speckit-flujo.instructions.md)
+  prompts/                  Prompts reutilizables (vacío, con .gitkeep)
+  skills/                   git-speckit, architecture-documentation, c4-architecture,
+                            mermaid-diagrams, plantuml-diagrams
+  hooks/                    Hooks (vacío, con .gitkeep)
 ```
 
 ## Agentes incluidos: flujo Spec Kit
@@ -74,6 +78,23 @@ integrar (paso 8).
   `commit_style: fixed`, porque con `conventional` la extensión ignora los mensajes configurados.
 - `apm install` la despliega en `.claude/skills/`, `.agents/skills/` (Copilot y OpenCode) y `.kiro/skills/`.
 
+## Skills de arquitectura
+
+`architecture-documentation` coordina a `c4-architecture` (inventario y niveles C4), `mermaid-diagrams` y
+`plantuml-diagrams` para mantener `docs/architecture/` (README, fuentes `.mmd`/`.puml`, ADR y SVG generados).
+`speckit-architect` la usa para documentar la arquitectura.
+
+- Cada skill tiene un rol propio; no copies instrucciones de una a otra. Para citar algo de otra skill, nombra la
+  skill (``la skill `x` ``), no una ruta relativa: las rutas `references/…`, `scripts/…` y `assets/…` de una skill
+  deben existir en esa skill (lo comprueban las pruebas).
+- El script está en `.apm/skills/architecture-documentation/scripts/render-diagrams.sh` para que se distribuya con
+  la skill (ADR 0002). `scripts/render-diagrams.sh` solo lo invoca.
+- Los SVG llevan una huella SHA-256 de su fuente (ADR 0003): nunca se editan a mano.
+- C4 se escribe con C4-PlantUML (ADR 0004). En Mermaid evita la forma estadio `([...])`: añade ~40 KB por nodo.
+- Los ejemplos de las skills (bloques ```` ```mermaid ```` y ```` ```plantuml ````) se validan en las pruebas: deben
+  ser diagramas completos y válidos.
+- Herramientas para validar: ver `.apm/skills/architecture-documentation/references/tooling.md`.
+
 ## Cómo trabajar en este repo
 
 - **Agregar un agente**: crear `.apm/agents/<nombre>.agent.md` con frontmatter `name`, `description` (cuándo usarlo) y
@@ -96,9 +117,11 @@ integrar (paso 8).
   - `apm compile` — genera los archivos de contexto para los targets de `apm.yml`.
   - `apm install` — instala dependencias APM/MCP.
 - Escribir el contenido de los agentes en español, manteniendo el tono imperativo y las reglas explícitas actuales.
-- No hay build, suite de pruebas ni CI (GitHub Actions está desactivado). Antes de hacer commit, ejecutar a mano:
+- No hay build ni CI (GitHub Actions está desactivado). Antes de hacer commit, ejecutar a mano:
   `apm compile --validate`, `python3 scripts/check-agents.py` (bloques comunes idénticos y sin `tools:`),
-  `apm install` sin avisos y `git status` limpio (todo lo generado está en `.gitignore`).
+  `python3 -m unittest discover -s tests -v` (con `DIAGRAM_TESTS_STRICT=1` para que no se salten las pruebas que
+  necesitan `mmdc` y PlantUML), `scripts/render-diagrams.sh --check`, `apm install` sin avisos y `git status`
+  limpio (todo lo generado por APM está en `.gitignore`; los SVG de `docs/architecture/generated/` sí se versionan).
 - Si cambias un bloque común, cámbialo en los 4 agentes: `scripts/check-agents.py` falla si difieren.
 
 ## Notas

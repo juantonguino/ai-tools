@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Dynamic>
+title Dinámico: instalar ai-tools en un proyecto
+
+Person(desarrollador, "Desarrollador")
+System_Ext(apm_cli, "APM CLI")
+System_Ext(github, "GitHub", "juantonguino/ai-tools")
+System_Ext(clientes_ia, "Herramientas de agentes", "Claude Code, Copilot, OpenCode, Kiro")
+
+Rel(desarrollador, apm_cli, "apm install juantonguino/ai-tools#v0.1.0", "CLI")
+Rel(apm_cli, github, "Descarga la etiqueta v0.1.0", "HTTPS")
+Rel(apm_cli, clientes_ia, "Despliega agentes, skills e instrucción por target", "archivos")
+Rel(desarrollador, apm_cli, "apm compile (solo OpenCode: genera AGENTS.md)", "CLI")
+@enduml

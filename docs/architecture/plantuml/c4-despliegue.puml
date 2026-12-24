@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Deployment>
+title Despliegue: dónde terminan las primitivas tras apm install
+
+Deployment_Node(github, "GitHub", "juantonguino/ai-tools") {
+  Container(fuente, "Primitivas APM", "Markdown + YAML, .apm/", "Fuente versionada con etiquetas")
+}
+
+Deployment_Node(equipo, "Equipo del desarrollador", "macOS o Linux") {
+  Deployment_Node(proyecto, "Proyecto del desarrollador", "repositorio git") {
+    Container(claude, "Despliegue Claude Code", ".claude/agents, skills, rules")
+    Container(copilot, "Despliegue Copilot", ".github/agents, instructions y .agents/skills")
+    Container(opencode, "Despliegue OpenCode", ".opencode/agents y .agents/skills")
+    Container(kiro, "Despliegue Kiro", ".kiro/agents, skills, steering")
+  }
+}
+
+Rel(fuente, claude, "apm install copia", "HTTPS")
+Rel(fuente, copilot, "apm install copia", "HTTPS")
+Rel(fuente, opencode, "apm install copia", "HTTPS")
+Rel(fuente, kiro, "apm install copia y adapta el frontmatter", "HTTPS")
+@enduml

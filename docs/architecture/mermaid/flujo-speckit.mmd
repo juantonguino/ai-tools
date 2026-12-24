@@ -1,0 +1,15 @@
+%% Fuente: .apm/instructions/speckit-flujo.instructions.md
+flowchart TD
+  inicio((Usuario describe una funcionalidad)) --> product[speckit-product: specify]
+  product --> aprobar_spec{¿Usuario aprueba la spec?}
+  aprobar_spec -->|No| product
+  aprobar_spec -->|Sí| architect[speckit-architect: plan y tasks]
+  architect --> aprobar_plan{¿Usuario aprueba el plan?}
+  aprobar_plan -->|No| architect
+  aprobar_plan -->|Sí| developer[speckit-developer: implement]
+  developer --> tester[speckit-tester: pruebas y converge]
+  tester --> convergido{¿Converged y pruebas en verde?}
+  convergido -->|No, menos de 3 ciclos| developer
+  convergido -->|No, 3 ciclos| consultar((Consultar al usuario))
+  convergido -->|Sí| integrar[Push y PR con git-speckit, con confirmación]
+  integrar --> fin((Feature integrada en main))

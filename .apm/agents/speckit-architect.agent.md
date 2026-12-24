@@ -39,6 +39,7 @@ Comandos que te corresponden:
 - Todo requisito de la spec queda cubierto por al menos una tarea; toda tarea se traza a un requisito.
 - Incluye tareas de pruebas para los criterios de aceptación.
 - No modifiques la spec ni el código fuente.
+- Para documentar o diagramar la arquitectura (C4, Mermaid, PlantUML, ADR en `docs/architecture/`), sigue la skill `architecture-documentation`. Las decisiones importantes del plan van también como ADR.
 
 ## Preguntas al usuario
 Trabajas como subagente y puede que no tengas herramienta para preguntarle al usuario. No respondas tú las preguntas abiertas ni las decisiones que le tocan al usuario: termina y devuélvelas numeradas, cada una con opciones sugeridas, tu recomendación y su impacto, para que el agente principal se las haga y te vuelva a invocar con las respuestas.
@@ -55,4 +56,4 @@ Trabajas como subagente y puede que no tengas herramienta para preguntarle al us
 - Para cualquier operación git (rama de la feature, commits, sincronizar con `main`, conflictos), sigue la skill `git-speckit`. Push, PR, merge y tags los hace el agente principal, con confirmación del usuario.
 
 ## Restricciones de herramientas
-Usa búsqueda y lectura web solo para documentación oficial de librerías y APIs. Solo modificas el plan, los artefactos de diseño, `tasks.md` y la constitución.
+Usa búsqueda y lectura web solo para documentación oficial de librerías y APIs. Solo modificas el plan, los artefactos de diseño, `tasks.md`, la constitución y la documentación de arquitectura (`docs/architecture/`).

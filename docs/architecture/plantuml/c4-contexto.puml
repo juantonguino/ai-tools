@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Context>
+title Contexto: paquete APM ai-tools
+
+Person(autor, "Autor del paquete", "Mantiene agentes, skills e instrucciones en .apm/")
+Person(desarrollador, "Desarrollador", "Instala el paquete en su proyecto y trabaja con agentes de IA")
+
+System(ai_tools, "ai-tools", "Paquete APM con agentes Spec Kit y skills de git y arquitectura")
+
+System_Ext(github, "GitHub", "Aloja el repositorio juantonguino/ai-tools y sus etiquetas de versión")
+System_Ext(apm_cli, "APM CLI", "Microsoft Agent Package Manager: instala y compila primitivas")
+System_Ext(clientes_ia, "Herramientas de agentes", "Claude Code, GitHub Copilot, OpenCode y Kiro")
+System_Ext(spec_kit, "GitHub Spec Kit", "Comandos speckit-* en el proyecto del desarrollador")
+System_Ext(renderizadores, "Renderizadores de diagramas", "Mermaid CLI y PlantUML")
+
+Rel(autor, ai_tools, "Edita y valida")
+Rel(autor, github, "Publica commits y etiquetas", "git/SSH")
+Rel(desarrollador, apm_cli, "Ejecuta apm install / apm compile", "CLI")
+Rel(apm_cli, github, "Descarga el paquete en una versión", "HTTPS")
+Rel(apm_cli, clientes_ia, "Despliega agentes, skills e instrucciones", "archivos")
+Rel(clientes_ia, spec_kit, "Ejecutan sus comandos siguiendo los agentes", "archivos")
+Rel(clientes_ia, renderizadores, "Validan y renderizan diagramas con el script", "CLI")
+SHOW_LEGEND()
+@enduml
