@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+title Componentes: primitivas APM (.apm/)
+
+Container_Boundary(primitivas, "Primitivas APM (.apm/)") {
+  Component(flujo, "speckit-flujo", "Instrucción", "Coordina el orden product, architect, developer, tester y los puntos de control")
+  Component(product, "speckit-product", "Agente", "specify, clarify, checklist")
+  Component(architect, "speckit-architect", "Agente", "constitution, plan, tasks, analyze")
+  Component(developer, "speckit-developer", "Agente", "implement")
+  Component(tester, "speckit-tester", "Agente", "pruebas y converge")
+  Component(git_speckit, "git-speckit", "Skill", "GitHub Flow, Conventional Commits, squash merge")
+  Component(arch_doc, "architecture-documentation", "Skill + script", "Coordina la documentación y renderiza los diagramas")
+  Component(c4, "c4-architecture", "Skill", "Inventario y niveles C4")
+  Component(mermaid, "mermaid-diagrams", "Skill", "Diagramas .mmd")
+  Component(plantuml, "plantuml-diagrams", "Skill", "Diagramas .puml y C4-PlantUML")
+}
+
+Rel(flujo, product, "Invoca primero")
+Rel(flujo, architect, "Invoca con la spec aprobada")
+Rel(flujo, developer, "Invoca con el plan aprobado")
+Rel(flujo, tester, "Invoca tras implement")
+Rel(flujo, git_speckit, "Usa para arrancar desde main e integrar")
+Rel(product, git_speckit, "Sigue para git")
+Rel(architect, git_speckit, "Sigue para git")
+Rel(developer, git_speckit, "Sigue para git")
+Rel(tester, git_speckit, "Sigue para git")
+Rel(architect, arch_doc, "Usa para documentar la arquitectura")
+Rel(arch_doc, c4, "Usa para el inventario y C4")
+Rel(arch_doc, mermaid, "Usa para diagramas Mermaid")
+Rel(arch_doc, plantuml, "Usa para diagramas PlantUML")
+Rel(c4, plantuml, "Escribe C4 con C4-PlantUML")
+@enduml

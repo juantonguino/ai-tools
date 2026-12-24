@@ -1,0 +1,13 @@
+%% Política de la skill git-speckit: una rama por feature desde main, squash merge al integrar.
+gitGraph
+  commit id: "chore: initial commit"
+  branch 001-feature
+  checkout 001-feature
+  commit id: "docs(spec): add specification"
+  commit id: "docs(plan): add implementation plan"
+  commit id: "docs(tasks): add task list"
+  commit id: "feat(scope): T001"
+  commit id: "test(scope): acceptance"
+  checkout main
+  merge 001-feature id: "feat(scope): squash del PR"
+  commit id: "release" tag: "v0.1.0"

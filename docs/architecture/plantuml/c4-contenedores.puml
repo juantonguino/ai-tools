@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Container>
+title Contenedores: paquete APM ai-tools
+
+Person(autor, "Autor del paquete")
+System_Ext(apm_cli, "APM CLI", "Microsoft APM 0.35.0")
+System_Ext(renderizadores, "Renderizadores de diagramas", "Mermaid CLI y PlantUML")
+
+System_Boundary(ai_tools, "ai-tools (repositorio juantonguino/ai-tools)") {
+  Container(manifiesto, "Manifiesto", "YAML, apm.yml", "Nombre, versión, licencia y targets: copilot, claude, opencode, kiro")
+  Container(primitivas, "Primitivas APM", "Markdown + YAML, .apm/", "Agentes, skills e instrucción que se distribuyen")
+  Container(validacion, "Scripts y pruebas", "Bash y Python, scripts/ y tests/", "Convenciones de agentes, renderizado y pruebas de las skills")
+  Container(documentacion, "Documentación", "Markdown y SVG, README, AGENTS.md, docs/architecture/", "Uso del paquete, contexto para agentes y arquitectura")
+}
+
+Rel(autor, primitivas, "Edita")
+Rel(autor, validacion, "Ejecuta antes de cada commit", "CLI")
+Rel(apm_cli, manifiesto, "Lee targets y metadatos")
+Rel(apm_cli, primitivas, "Valida y despliega", "archivos")
+Rel(validacion, primitivas, "Comprueba frontmatter, estructura y ejemplos")
+Rel(validacion, documentacion, "Renderiza y comprueba los diagramas")
+Rel(validacion, renderizadores, "Invoca mmdc y PlantUML", "CLI")
+SHOW_LEGEND()
+@enduml

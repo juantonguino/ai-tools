@@ -1,0 +1,32 @@
+@startuml
+title Actividad: render-diagrams.sh
+start
+:Leer opciones (--check, --prune, --root);
+if (¿Opciones válidas y existe el directorio?) then (no)
+  :Salir con código 2;
+  stop
+endif
+:Listar fuentes .mmd y .puml;
+if (¿Falta mmdc o PlantUML para las fuentes encontradas?) then (sí)
+  :Indicar cómo instalarlo;
+  :Salir con código 2;
+  stop
+endif
+repeat :Tomar la siguiente fuente;
+  :Renderizar a un SVG temporal;
+  if (¿Sintaxis válida?) then (no)
+    :Registrar error con la línea;
+  elseif (¿Modo --check?) then (sí)
+    :Comparar huella del SVG versionado;
+  else (no)
+    :Escribir SVG con huella en generated/;
+  endif
+repeat while (¿Quedan fuentes?) is (sí)
+:Buscar SVG huérfanos en generated/;
+if (¿Hay errores?) then (sí)
+  :Salir con código 1;
+else (no)
+  :Salir con código 0;
+endif
+stop
+@enduml

@@ -1,0 +1,13 @@
+%% Estados de un SVG de generated/ según render-diagrams.sh (comprobados con --check).
+stateDiagram-v2
+  [*] --> AlDia : render-diagrams.sh
+  AlDia --> Desactualizado : se edita la fuente
+  AlDia --> EditadoAMano : se edita el SVG
+  AlDia --> Huerfano : se borra la fuente
+  Desactualizado --> AlDia : render-diagrams.sh
+  EditadoAMano --> AlDia : render-diagrams.sh
+  Huerfano --> [*] : render-diagrams.sh --prune
+  AlDia : Al día (la huella coincide)
+  Desactualizado : Desactualizado (cambió source-sha256)
+  EditadoAMano : Editado a mano (cambió svg-sha256)
+  Huerfano : Huérfano (sin fuente)
